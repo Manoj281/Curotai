@@ -125,19 +125,11 @@ const MobileNav = ({ navItems, caseStudyItems, servicesItems, loadingDropdowns }
                           {item.text === "Services" ? (
                             <button
                               onClick={(e) => {
-                                if (location.pathname === '/') {
-                                  e.preventDefault();
-                                  setIsOpen(false);
-                                  // Scroll to services section on home page
-                                  const servicesSection = document.getElementById('our-services');
-                                  if (servicesSection) {
-                                    servicesSection.scrollIntoView({ behavior: 'smooth' });
-                                  }
-                                } else if (expandedSection === "Services") {
-                                  // Navigate to services page
+                                // 'Our Services' homepage section was merged into 'Our Expertise',
+                                // so tapping Services toggles its sub-menu (Image/Video/GIS → /services).
+                                if (expandedSection === "Services") {
                                   setIsOpen(false);
                                 } else {
-                                  // Toggle dropdown
                                   toggleSection("Services");
                                 }
                               }}

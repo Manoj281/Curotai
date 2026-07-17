@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
-const ServiceCard = ({ title, title2, image, index, onReadMore }) => {
+const ServiceCard = ({ title, title2, image, index, onReadMore, description }) => {
   const [isActive, setIsActive] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -104,9 +104,9 @@ const ServiceCard = ({ title, title2, image, index, onReadMore }) => {
         className="absolute inset-0 bg-[#e8f4f3] rounded-[24px] flex flex-col items-center justify-between sm:p-6 p-3 lg:pt-8 pt-5"
       >
         <div className="text-center">
-          <h3 className="sm:text-xl md:text-2xl text-lg font-semibold text-[#8e8e8e] mb-4">Specialised Expertise</h3>
+          <h3 className="sm:text-xl md:text-2xl text-lg font-semibold text-[#8e8e8e] mb-4">{title}</h3>
           <p className="text-[#5d7574] sm:text-base leading-relaxed text-center sm:mb-4 mb-2 text-[13px]">
-            Our annotators focus on specific use cases and perfect their craft. This ensures greater accuracy and deeper understanding for every project.
+            {description || "Our annotators focus on specific use cases and perfect their craft. This ensures greater accuracy and deeper understanding for every project."}
           </p>
         </div>
         <div className="w-full sm:mt-4 mt-1">

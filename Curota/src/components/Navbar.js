@@ -262,20 +262,13 @@ const Header = () => {
                           to={item.to} 
                           currentPath={location.pathname}
                           onClick={(e) => {
-                            // Special handling for Services button
-                            if (item.text === 'Services') {
-                              // If on services page, do nothing
-                              if (location.pathname === '/services') return;
-                                // If on home page, scroll to services
-                                if (location.pathname === '/') {
-                                  e.preventDefault();
-                                  const servicesSection = document.getElementById('our-services');
-                                  if (servicesSection) {
-                                    servicesSection.scrollIntoView({ behavior: 'smooth' });
-                                  }
-                                }
-                              }}
+                            // Services navigates to the /services page.
+                            // (The old homepage 'Our Services' section was merged into
+                            // 'Our Expertise', so there's no #our-services anchor to scroll to.)
+                            if (item.text === 'Services' && location.pathname === '/services') {
+                              e.preventDefault();
                             }
+                          }}
                         />
                         
                         {/* Case Study Dropdown */}

@@ -68,13 +68,11 @@ const Footer = () => {
               <h2 className="text-xl font-medium mb-6">Learn More</h2>
               <ul className="space-y-3">
                 <li><Link to="/about" className="hover:opacity-80 transition-opacity">About Us</Link></li>
-                {/*<li><a href="https://yourcompany.com/press-releases" className="hover:opacity-80 transition-opacity">Press Releases</a></li>
-                <li><a href="https://yourcompany.com/press-releases" className="hover:opacity-80 transition-opacity">Environment</a></li>
-                <li><a href="https://yourcompany.com/press-releases" className="hover:opacity-80 transition-opacity">Jobs</a></li>
-                <li><a href="https://yourcompany.com/press-releases" className="hover:opacity-80 transition-opacity">Privacy Policy</a></li>*/}
+                <li><Link to="/privacy-policy" className="hover:opacity-80 transition-opacity">Privacy Policy</Link></li>
+                <li><Link to="/terms" className="hover:opacity-80 transition-opacity">Terms of Use</Link></li>
                 <li>
-                  <div 
-                    onClick={handleContactUsClick} 
+                  <div
+                    onClick={handleContactUsClick}
                     className="hover:opacity-80 transition-opacity cursor-pointer"
                   >
                     Contact Us

@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 
 const ContactComponent = () => {
@@ -11,6 +12,8 @@ const ContactComponent = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  // Consent checkbox — required to submit (brief §7.3)
+  const [agreed, setAgreed] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -23,8 +26,8 @@ const ContactComponent = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Validate if email and message are provided
-    if (!formData.email || !formData.message) {
+    // Validate if email and message are provided, and consent is given (brief §7.3)
+    if (!formData.email || !formData.message || !agreed) {
       setSubmitStatus('error');
       setTimeout(() => {
         setSubmitStatus(null);
@@ -154,10 +157,28 @@ const ContactComponent = () => {
                   {/* Hidden field for recipient */}
                   <input type="hidden" name="to_email" value="hello@curota.ai" />
 
+                  {/* Consent checkbox — required to submit (brief §7.3) */}
+                  <label htmlFor="consent" className="flex items-start gap-2 text-sm text-[#203e40] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      id="consent"
+                      name="consent"
+                      checked={agreed}
+                      onChange={(e) => setAgreed(e.target.checked)}
+                      className="mt-1 h-4 w-4 accent-[#03c39a] flex-shrink-0"
+                    />
+                    <span>
+                      I have read and agree to the{' '}
+                      <Link to="/terms" className="underline font-medium hover:opacity-75">Terms of Use</Link>
+                      {' '}and{' '}
+                      <Link to="/privacy-policy" className="underline font-medium hover:opacity-75">Privacy Policy</Link>.
+                    </span>
+                  </label>
+
                   <div className="relative">
                     <button
                       type="submit"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || !agreed}
                       className={`w-full sm:w-auto rounded-[11px] bg-[#03c39a] shadow-[0px_15px_25px_rgba(32,70,100,0.15)] mt-4 md:mt-6 lg:mt-[35px] text-sm md:text-[15px] text-white font-medium text-center py-4 px-8 md:py-[17px] md:px-[30px] border-none cursor-pointer transform transition-all hover:translate-y-[-2px] hover:shadow-[0px_18px_30px_rgba(32,70,100,0.2)] active:translate-y-[1px] disabled:opacity-70 disabled:cursor-not-allowed ${isSubmitting ? 'animate-pulse' : ''}`}
                     >
                       {isSubmitting ? 'Sending...' : 'Send Message'}

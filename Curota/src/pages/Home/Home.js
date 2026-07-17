@@ -7,8 +7,9 @@ import WelcomeToCurota from '../../components/home/WelcomeToCurota';
 //import Cast from '../../components/home/Cast';
 import CaseStudies from '../../components/home/CaseStudies';
 import FeaturedArticles from '../../components/home/FeaturedArticles';
-import Ourservices from '../../components/home/Ourservices';
 import Matrix from '../../components/home/Matrixs'
+import IndustriesServed from '../../components/home/IndustriesServed';
+import PocBanner from '../../components/home/PocBanner';
 
 const Home = () => {
   return (
@@ -16,10 +17,11 @@ const Home = () => {
       <HeroSection />
       <PitCrewSection />
 
-      <Ourservices/>
       <div className="bg-[#203e40] pt-10 sm:pt-10 ">
         <WelcomeToCurota />
         <WelcomeSection />
+        <PocBanner />
+        <IndustriesServed />
         <Matrix/>
         <CaseStudies/>
         <FeaturedArticles/>

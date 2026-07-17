@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 
 const HeroSection = () => {
-  const navigate = useNavigate();
   const fadeInUp = {
     initial: { opacity: 0, y: 60 },
     animate: { opacity: 1, y: 0 },
@@ -94,10 +92,12 @@ const HeroSection = () => {
     };
   }, [videoLoaded]);
 
-  // Button click handlers
-  const handleKnowMore = () => {
-    // Navigate to About Us page
-    navigate('/about');
+  // "Learn More" — smooth-scroll to the Why Curota section (brief §6.2)
+  const handleLearnMore = () => {
+    const whySection = document.getElementById('why');
+    if (whySection) {
+      whySection.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const handleContactUs = () => {
@@ -151,32 +151,40 @@ const HeroSection = () => {
             transition={{ duration: 0.6 }}
           >
             <div className="max-w-lg mx-[30px] xs:mx-[35px] sm:mx-auto">
-              <motion.h1 
+              {/* Free POC pill badge (brief §2.3) */}
+              <motion.span
+                className="inline-block bg-[#d8f0e9] text-[#1c4d47] border border-[#9fc7c0] rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold mb-5"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6 }}
+              >
+                Free POC available — no contract required
+              </motion.span>
+
+              <motion.h1
                 className="text-2xl sm:text-3xl lg:text-[30px] xl:text-[45px] font-bold text-black mb-6 leading-tight"
                 {...fadeInUp}
               >
-                Secure, Scalable{' '}
+                Annotation Built for{' '}
                 <br></br>
-                <div className="md:mt-5">Annotations for AI</div>
+                <div className="md:mt-5">Precision-Critical AI</div>
               </motion.h1>
-              
-              <motion.p 
+
+              <motion.p
                 className="text-base sm:text-md text-gray-800 mb-8 leading-relaxed"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                We provide training data annotation to help you build consistent,
-                accurate, and efficient AI models. We combine zero-trust security
-                and compliance with cost-efficient volume scaling approaches to
-                provide specialized annotation services, delivered through our team
-                of domain subject experts.
+                We combine zero-trust security and domain expertise to deliver
+                consistent, accurate training data at scale — for the AI systems that
+                cannot afford to be wrong, from drone vision to medical imaging.
               </motion.p>
               <div className='flex flex-row gap-2'>
                 <motion.button
-                  onClick={handleKnowMore}
+                  onClick={handleContactUs}
                   className="inline-flex items-center justify-center px-6 py-3 bg-teal-500 text-white text-md font-semibold rounded-xl w-full
-                            hover:bg-teal-600 transform transition-all duration-300 shadow-lg font-sans text-center 
+                            hover:bg-teal-600 transform transition-all duration-300 shadow-lg font-sans text-center
                             hover:shadow-xl active:scale-95 sm:text-xl"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -184,12 +192,12 @@ const HeroSection = () => {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.6, delay: 0.4 }}
                 >
-                  Know More
+                  Start Free POC
                 </motion.button>
                 <motion.button
-                  onClick={handleContactUs}
+                  onClick={handleLearnMore}
                   className="inline-flex items-center justify-center px-6 py-3 bg-[#C1DBD8] text-[#284A4E] font-semibold rounded-xl w-full
-                            transform transition-all duration-300 shadow-lg font-sans text-center 
+                            transform transition-all duration-300 shadow-lg font-sans text-center
                             hover:shadow-xl active:scale-95 text-md sm:text-xl"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -197,9 +205,18 @@ const HeroSection = () => {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.6, delay: 0.4 }}
                 >
-                  Contact us
+                  Learn More
                 </motion.button>
               </div>
+              {/* Trust line below CTAs (brief §2.3) */}
+              <motion.p
+                className="text-sm text-gray-600 mt-4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+              >
+                Submit a sample dataset and receive annotated results before signing anything.
+              </motion.p>
             </div>
           </motion.div>
 

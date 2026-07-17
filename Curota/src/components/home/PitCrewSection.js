@@ -9,7 +9,7 @@ const AIPitCrew = () => {
   ];
 
   return (
-    <div className="bg-[#284A4E]">
+    <div id="why" className="bg-[#284A4E]">
       {/* Animated Logo Strip */}
       <div className="w-full bg-[#284A4E] overflow-hidden relative py-2 md:py-3 lg:py-3">
         <div className="flex gap-8 logo-animation">
